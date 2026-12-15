@@ -10,7 +10,7 @@ async def main():
     await pg.add_init_script(SIL)
     await pg.goto('http://127.0.0.1:8765/index.html');await pg.evaluate(SIL)
     await pg.wait_for_timeout(1500);await pg.screenshot(path='_src/s0.png')
-    await pg.mouse.click(187,400);await pg.wait_for_timeout(9000)
+    await pg.mouse.click(187,400);await pg.wait_for_timeout(14500)
     r=await pg.evaluate("""(()=>({sw:document.documentElement.scrollWidth,iw:innerWidth,env:(document.getElementById('zhEnv2')?getComputedStyle(document.getElementById('zhEnv2')).display:'gone'),glints:document.querySelectorAll('.glint').length,specks:document.querySelectorAll('.petal').length,h:document.body.scrollHeight}))()""")
     print(r,errs[:5])
     H=r['h']

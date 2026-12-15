@@ -27,7 +27,6 @@ if '--fotos' in sys.argv:
     crop(26, 'fotos/recepcion.jpg', 1000, 667, .45, .5)
     for i in range(1, 27):
         crop(i, f'galeria/m{i:02d}.jpg', 744, 1024, .5, .45, 78)
-    crop(10, 'og-image.jpg', 1200, 630, .5, .5)
     import qrcode
     qr = qrcode.QRCode(border=1, box_size=10, error_correction=qrcode.constants.ERROR_CORRECT_M)
     qr.add_data('https://boda-beatriz-y-mario.vercel.app/album'); qr.make(fit=True)
@@ -53,7 +52,10 @@ def cut(a, b):  # quita desde la línea con a hasta la línea anterior a b
 rep('<title>Zuleyma &amp; Horlando · 3·IV·MMXXVII</title>', '<title>Beatriz &amp; Mario · 16·I·MMXXVII</title>')
 rep('Con la bendición de Dios y de nuestros padres. Houston y Montgomery, Texas — 3 de Abril de 2027', 'Con la bendición de Dios y de nuestros padres. Martínez de la Torre, Veracruz — 16 de Enero de 2027')
 rep('Invitación de boda Zuleyma y Horlando — 3 de Abril de 2027', 'Invitación de boda Beatriz y Mario — 16 de Enero de 2027')
-s = s.replace('og-image.jpg?v=3', 'og-image.jpg?v=1')
+s = s.replace('og-image.jpg?v=3', 'og-image.jpg?v=2')
+rx(r'<meta property="og:description" content="[^"]*">', '<meta property="og:description" content="Sábado 16 de Enero de 2027 · Martínez de la Torre, Veracruz">')
+rx(r'<meta property="og:url"[^>]*>\n', '')
+s = s.replace('hora de Texas', 'hora del centro de México')
 
 # ---------- idioma: solo español (sin selector) ----------
 cut('<!-- SELECTOR DE IDIOMA -->', '<div id="zhEnv2"></div>')
