@@ -1,4 +1,11 @@
 _src/orig/
 _src/cancion.mp3
 _src/index.base.html
+_src/*.orig.jpg
+_src/sello.png
+_src/marcos.jpg
 .vercel
+.env*
+_src/full.png
+_src/s0.png
+_src/hoja*.jpg

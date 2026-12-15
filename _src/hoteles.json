@@ -1,0 +1,57 @@
+{
+ "rec": {
+  "lat": 20.0911128,
+  "lng": -97.0175261
+ },
+ "hotels": [
+  {
+   "n": "Hotel Aqua",
+   "t": "Hotel & spa · con alberca",
+   "a": "Carretera Nacional Martínez–Tlapacoyan, Col. El Mirador",
+   "lat": 20.0639055,
+   "lng": -97.0803854,
+   "km": 7.4,
+   "min": 9,
+   "b": "https://www.booking.com/hotel/mx/di-aqua.es.html",
+   "m": "https://www.google.com/maps/search/?api=1&query=Hotel+Aqua+Spa+%26+Resort+Mart%C3%ADnez+de+la+Torre+Veracruz",
+   "f": [
+    "https://cf.bstatic.com/xdata/images/hotel/max1024x768/947272369.jpg?k=a0903c2aa61792d88a06da09f47ca4985c3d24ca19deb0069db749a47c4556ec&o=",
+    "https://cf.bstatic.com/xdata/images/hotel/max1024x768/117574169.jpg?k=5c6c012c0050a33afc6c8a4226ee3128a4d1f1ddc6649207c324984af2ea4a5a&o=",
+    "https://cf.bstatic.com/xdata/images/hotel/max1024x768/948031331.jpg?k=2ed4a4586d2b460b8f47ef96828ee554312e67db999b0a1d23cfaf6a2b43eb0b&o=",
+    "https://cf.bstatic.com/xdata/images/hotel/max1024x768/947275551.jpg?k=2118080a363fed8a54610b0869bf9368b211907f5c9e3bc9bd9790b880826764&o="
+   ]
+  },
+  {
+   "n": "Hotel D'Lux",
+   "t": "Hotel urbano · cerca de la recepción",
+   "a": "Carretera Federal Martínez–San Rafael, El Cañizo",
+   "lat": 20.0824795,
+   "lng": -97.0290144,
+   "km": 1.5,
+   "min": 3,
+   "b": "https://share.google/P675ZrjvKd1wz0xW6",
+   "m": "https://www.google.com/maps/search/?api=1&query=Hotel+D%27Lux+Carretera+Federal+Mart%C3%ADnez+San+Rafael+El+Ca%C3%B1izo+Mart%C3%ADnez+de+la+Torre+Veracruz",
+   "f": [
+    "https://lh3.googleusercontent.com/grass-cs/AL4_8WixdvkULlOYr7l4Kdhgsh57yylg5oO2sWaeEgOlQfzJoPfuVZsEjFFgyk4b_A9AgpUm_shvdjJEXKtatB4vLZEq5XWR88J0uzX9AOMXhelRhZ9J4qQqRLbKr0HPAks3IgZd40u8=w800-h600-k-no",
+    "https://lh3.googleusercontent.com/grass-cs/AL4_8WgRjy9Z-OKGcUpII4oP3G5DKB6Gq2I0yxG1hvAXxbcoxBbQOs_JEZJKPl1dDmGV6iCs5oRih4Hp3AqfwGpu7RxLMfzx71mXU3FFKeWFKPWrJu-bk-XwI7iQEMiYdSSKsc5GiPVg=w800-h600-k-no"
+   ]
+  },
+  {
+   "n": "Hotel Vicans",
+   "t": "Hotel con alberca y jardín",
+   "a": "Libramiento Martínez de la Torre–Tlapacoyan s/n, Predio Tembladeras",
+   "lat": 20.0798168,
+   "lng": -97.0494613,
+   "km": 4.0,
+   "min": 6,
+   "b": "https://share.google/qRn0zuhtkq0uEry72",
+   "m": "https://www.google.com/maps/search/?api=1&query=Hotel+Vicans+Libramiento+Mart%C3%ADnez+de+la+Torre+Tlapacoyan+Mart%C3%ADnez+de+la+Torre+Veracruz",
+   "f": [
+    "https://lh3.googleusercontent.com/gps-proxy/AKm6D5Zs146J9Bguj46EafZwBpcM8Ey3B-vmWk46BK_80l4NOx4R-Tn5bRhLoGIR0X8TDAsH7jatbjGzZcQ4nYryEHouBm_vXiZfWuvLPaWjUY1FqPkztepvbp3s1rd_SJCDnZcGlksYWeNoHAlKDOXDEw5ksp6nVajIgug9ai2APNwqi8G6PJwSYwqA=w800-h600-k-no",
+    "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5fNoIMDtJMDnMRo0htWmqw5qje-qVsf6cXv_sFyBPFcR0G_oG-3qOQL6ZqeulwW5e-1c9VTn0AzcEdrgnqMqluu-7wu4n6IQ-XLxL8gyaW0xYVh-NRdHK6sdzpJ1e7p5JibyT7IQ=w800-h600-k-no",
+    "https://lh3.googleusercontent.com/gps-proxy/AKm6D5YQyJOA9aCF4Hsmgl_3PkIxQmAV-MtBqYH5AL7d3WB7bWwhyGS7tVBIsVup55lePWjJ-_lPWGED3bL25q_xPBkls3l7SGBCBpgICJl7NukZ4wpCNC1c1qSCEEHGjpPgLXj0hO8pmcYnGedKwi1EveApDDCyHjN4vR-xSAlfFwWDl5i5MIzDezhFfA=w800-h600-k-no",
+    "https://lh3.googleusercontent.com/gps-proxy/AKm6D5YybY410LHjcZerL1Uq1xfHF4UOB4R23Iz5yA5U0n0NNpgq3FlvxL0auaUqaRPgq0lpKf4cE5V0qu2RHJeqVbUbD5AFHimQNQR5xYHMIXcR8jk_sskqvrVqLiRFb7KZ9nb3sTVEG7lUOiir-0lbmJBzCZArIVfu4Q1YA_wrH9pHqhr3qEMIE7Cj=w800-h600-k-no"
+   ]
+  }
+ ]
+}
