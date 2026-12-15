@@ -52,7 +52,7 @@ def cut(a, b):  # quita desde la línea con a hasta la línea anterior a b
 rep('<title>Zuleyma &amp; Horlando · 3·IV·MMXXVII</title>', '<title>Beatriz &amp; Mario · 16·I·MMXXVII</title>')
 rep('Con la bendición de Dios y de nuestros padres. Houston y Montgomery, Texas — 3 de Abril de 2027', 'Con la bendición de Dios y de nuestros padres. Martínez de la Torre, Veracruz — 16 de Enero de 2027')
 rep('Invitación de boda Zuleyma y Horlando — 3 de Abril de 2027', 'Invitación de boda Beatriz y Mario — 16 de Enero de 2027')
-s = s.replace('og-image.jpg?v=3', 'og-image.jpg?v=2')
+s = s.replace('og-image.jpg?v=3', 'og-image.jpg?v=3')
 rx(r'<meta property="og:description" content="[^"]*">', '<meta property="og:description" content="Sábado 16 de Enero de 2027 · Martínez de la Torre, Veracruz">')
 rx(r'<meta property="og:url"[^>]*>\n', '')
 s = s.replace('hora de Texas', 'hora del centro de México')
