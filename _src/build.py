@@ -49,9 +49,9 @@ def cut(a, b):  # quita desde la línea con a hasta la línea anterior a b
     del L[i:j]; s = '\n'.join(L)
 
 # ---------- head ----------
-rep('<title>Zuleyma &amp; Horlando · 3·IV·MMXXVII</title>', '<title>Beatriz &amp; Mario · 16·I·MMXXVII</title>')
+rep('<title>Zuleyma &amp; Horlando · 3·IV·MMXXVII</title>', '<title>José Mario &amp; Beatriz · 16·I·MMXXVII</title>')
 rep('Con la bendición de Dios y de nuestros padres. Houston y Montgomery, Texas — 3 de Abril de 2027', 'Con la bendición de Dios y de nuestros padres. Martínez de la Torre, Veracruz — 16 de Enero de 2027')
-rep('Invitación de boda Zuleyma y Horlando — 3 de Abril de 2027', 'Invitación de boda Beatriz y Mario — 16 de Enero de 2027')
+rep('Invitación de boda Zuleyma y Horlando — 3 de Abril de 2027', 'Invitación de boda José Mario y Beatriz — 16 de Enero de 2027')
 s = s.replace('og-image.jpg?v=3', 'og-image.jpg?v=3')
 rx(r'<meta property="og:description" content="[^"]*">', '<meta property="og:description" content="Sábado 16 de Enero de 2027 · Martínez de la Torre, Veracruz">')
 rx(r'<meta property="og:url"[^>]*>\n', '')
@@ -62,8 +62,8 @@ cut('<!-- SELECTOR DE IDIOMA -->', '<div id="zhEnv2"></div>')
 
 # ---------- hero ----------
 rep('src="fotos/zh-hero2.jpg" alt="Zuleyma y Horlando en la playa"', 'src="fotos/hero.jpg" alt="Beatriz y Mario a la orilla del mar"')
-rep('<span class="zh-nm">Zuleyma</span>', '<span class="zh-nm">Beatriz</span>')
-rep('<span class="zh-nm">Horlando</span>', '<span class="zh-nm">Mario</span>')
+rep('<span class="zh-nm">Zuleyma</span>', '<span class="zh-nm">José Mario</span>')
+rep('<span class="zh-nm">Horlando</span>', '<span class="zh-nm">Beatriz</span>')
 rep('<p class="zh-date" data-en="Saturday, April 3, 2027">Sábado, 3 de Abril de 2027</p>', '<p class="zh-date">Sábado, 16 de Enero de 2027</p>')
 
 # ---------- versículo al inicio (Ecl 4:9-12) ----------
@@ -82,8 +82,15 @@ rep('\n  <!-- PASE · se llena con los datos del panel -->',
 
 # ---------- padres ----------
 rep('<span class="zh-script zh-par-pre" data-en="With the blessing of">Con la bendición de</span>', '<span class="zh-script zh-par-pre">Con la bendición de Dios y</span>')
-rep('<p class="zh-par-nm">Tomás &amp; Guadalupe Morales</p>', '<p class="zh-par-nm">Jorge Nicolás Alonso<br>&amp; Alma Yuriria Méndez Jerónimo</p>')
-rep('<p class="zh-par-nm">Joaquín &amp; Guillermina Martínez</p>', '<p class="zh-par-nm">Alvaro Paulino Perez<br>&amp; Rosa Hernández Malpica <span class="zh-cruz" aria-label="q.e.p.d.">✝</span></p>')
+CRUZ = '<svg class="zh-cruz" viewBox="0 0 12 18" role="img" aria-label="q.e.p.d." xmlns="http://www.w3.org/2000/svg"><path d="M5 0h2v5h4v2H7v11H5V7H1V5h4z" fill="#1c1c1c"/></svg>'
+OLD = '''<span class="zh-par-lbl" data-en="Parents of the Bride">Padres de la Novia</span>
+      <p class="zh-par-nm">Tomás &amp; Guadalupe Morales</p>
+      <div class="zh-hr" aria-hidden="true"><span class="l"></span><span class="d"></span><span class="l"></span></div>
+      <span class="zh-par-lbl" data-en="Parents of the Groom">Padres del Novio</span>
+      <p class="zh-par-nm">Joaquín &amp; Guillermina Martínez</p>'''
+HR = '<div class="zh-hr" aria-hidden="true"><span class="l"></span><span class="d"></span><span class="l"></span></div>'
+NEW = ('<span class="zh-par-lbl">Padres del Novio</span>\n      <p class="zh-par-nm">Alvaro Paulino Perez<br>&amp; Rosa Hernández Malpica ' + CRUZ + '</p>\n      ' + HR + '\n      <span class="zh-par-lbl">Padres de la Novia</span>\n      <p class="zh-par-nm">Jorge Nicolás Alonso<br>&amp; Alma Yuriria Méndez Jerónimo</p>')
+rep(OLD, NEW)
 
 # ---------- lazo / pastores ----------
 rep('<p class="zh-lead" data-en="We will have the immense honor of being joined by the lasso in holy matrimony by our beloved pastors:">Tendremos el inmenso honor de ser enlazados en santo matrimonio por nuestros amados pastores:</p>',
@@ -133,7 +140,7 @@ m = re.search(r'(<div class="cal-days">\n).*?(\n      </div>\n      <p class="ca
 days = ['        <span></span>'] * 5 + [('        <span class="cal-on"><i class="cal-seal"></i><b>16</b></span>' if d == 16 else f'        <span>{d}</span>') for d in range(1, 32)]
 s = s[:m.start()] + m.group(1) + '\n'.join(days) + m.group(2) + s[m.end():]
 rep('<p class="cal-foot" data-en="Saturday, April 3">Sábado 3 de Abril</p>', '<p class="cal-foot">Sábado 16 de Enero</p>')
-rx(r'href="https://calendar\.google\.com[^"]*"', 'href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Boda+Beatriz+%26+Mario&amp;dates=20270116T220000Z/20270117T060000Z&amp;details=Ceremonia+religiosa+4%3A00+p.+m.%3A+Iglesia+Evang%C3%A9lica+La+Casa+del+Alfarero.+Recepci%C3%B3n+5%3A30+p.+m.%3A+Jard%C3%ADn+Campestre&amp;location=Mart%C3%ADnez+de+la+Torre%2C+Veracruz"')
+rx(r'href="https://calendar\.google\.com[^"]*"', 'href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Boda+Jos%C3%A9+Mario+%26+Beatriz&amp;dates=20270116T220000Z/20270117T060000Z&amp;details=Ceremonia+religiosa+4%3A00+p.+m.%3A+Iglesia+Evang%C3%A9lica+La+Casa+del+Alfarero.+Recepci%C3%B3n+5%3A30+p.+m.%3A+Jard%C3%ADn+Campestre&amp;location=Mart%C3%ADnez+de+la+Torre%2C+Veracruz"')
 
 # ---------- Rut 1:16 entre fotos 16 y 17 (antes de vestimenta) ----------
 rep('  <!-- CÓDIGO DE VESTIMENTA -->', '''  <!-- RUT 1:16 -->
@@ -228,13 +235,14 @@ rep('function launchGoldDust(){', '''function spawnGlint(c){
 function launchGoldDust(){''')
 
 # ---------- globales ----------
-for a_, b_ in [('boda-zuleyma-y-horlando', 'boda-beatriz-y-mario'), ('zuleymahorlando', 'beatrizmario'), ('Z &amp; H', 'M &amp; B'), ('Z&amp;H', 'M&amp;B'),
+for a_, b_ in [('Zuleyma &amp; Horlando', 'José Mario &amp; Beatriz'), ('Zuleyma & Horlando', 'José Mario & Beatriz'), ('Zuleyma y Horlando', 'José Mario y Beatriz'), ('boda-zuleyma-y-horlando', 'boda-beatriz-y-mario'), ('zuleymahorlando', 'beatrizmario'), ('Z &amp; H', 'M &amp; B'), ('Z&amp;H', 'M&amp;B'),
                ('Zuleyma', 'Beatriz'), ('Horlando', 'Mario')]:
     s = s.replace(a_, b_)
 
 css = '''
 /* === Beatriz & Mario === */
-.zh-cruz{font-size:.8em;color:var(--gold);opacity:.8}
+.zh-cruz{display:inline-block;width:.5em;height:.75em;vertical-align:-.04em;margin-left:.22em;opacity:.85}
+.zh-nm{font-size:clamp(46px,13.5vw,58px)!important}
 .zh-lazo-y{margin:2px 0!important;opacity:.7}
 .loc-card .loc-photo{max-height:240px}
 .glint{position:absolute;pointer-events:none;opacity:0;background:radial-gradient(circle,#fffaf0 0 14%,transparent 18%),linear-gradient(0deg,transparent 46%,rgba(243,223,168,.95) 50%,transparent 54%),linear-gradient(90deg,transparent 46%,rgba(243,223,168,.95) 50%,transparent 54%);filter:drop-shadow(0 0 3px rgba(212,175,55,.75));animation:glint 2.4s ease-in-out forwards}
