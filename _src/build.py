@@ -22,6 +22,7 @@ if '--fotos' in sys.argv:
     crop(16, 'fotos/rut-1.jpg', 900, 1200, .5, .6)
     crop(17, 'fotos/rut-2.jpg', 900, 1200, .47, .5)
     crop(12, 'fotos/f-suave.jpg', 900, 1200, .5, .5)
+    crop(27, 'fotos/f-1cor.jpg', 900, 1200, .5, .5)
     crop(3, 'fotos/final.jpg', 933, 1400, .5, .5)
     crop(25, 'fotos/ceremonia.jpg', 1000, 667, .55, .5)
     crop(26, 'fotos/recepcion.jpg', 1000, 667, .45, .5)
@@ -103,6 +104,12 @@ rep('<img src="fotos/zh-63.jpg" alt="" style="object-position:50% 30%">', '<img 
 
 # ---------- cuenta regresiva ----------
 rep("new Date('2027-04-03T14:30:00-05:00')", "new Date('2027-01-16T16:00:00-06:00')")
+
+# ---------- foto + 1 Corintios 13:4-7 entre contador e itinerario ----------
+VF = ('<section class="zh-vfoto" id="amor" aria-label="1 Corintios 13:4-7"><img src="fotos/f-1cor.jpg" alt="Beatriz y Mario en el bosque" loading="lazy">'
+      '<div class="zh-vfoto-tx"><p class="zh-vfoto-q">&ldquo;El amor es sufrido, es benigno; el amor no tiene envidia, el amor no es jactancioso, no se envanece; no hace nada indebido, no busca lo suyo, no se irrita, no guarda rencor; no se goza de la injusticia, mas se goza de la verdad. Todo lo sufre, todo lo cree, todo lo espera, todo lo soporta.&rdquo;</p>'
+      '<p class="zh-vfoto-ref"><span class="l"></span><span>1 Corintios 13:4-7</span><span class="l"></span></p></div></section>\n\n')
+rep('  <!-- NUESTRA CELEBRACIÓN -->', VF + '  <!-- NUESTRA CELEBRACIÓN -->')
 
 # ---------- itinerario ----------
 ev = lambda ic, h, n, d: (f'      <div class="zh-ev">\n        <span class="zh-ico" style="--ic:url(ic/{ic}.svg)" aria-hidden="true"></span>\n'
@@ -244,6 +251,13 @@ css = '''
 .zh-cruz{display:inline-block;width:.5em;height:.75em;vertical-align:-.04em;margin-left:.22em;opacity:.85}
 .zh-nm{font-size:clamp(46px,13.5vw,58px)!important}
 .zh-lazo-y{margin:2px 0!important;opacity:.7}
+.zh-vfoto{position:relative;height:min(158vw,700px);overflow:hidden;background:#13221a;-webkit-mask-image:linear-gradient(transparent,#000 8%,#000 96%,transparent);mask-image:linear-gradient(transparent,#000 8%,#000 96%,transparent)}
+.zh-vfoto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 82%}
+.zh-vfoto::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(8,16,22,.78) 0,rgba(8,16,22,.62) 34%,rgba(8,16,22,.08) 56%,transparent 70%)}
+.zh-vfoto-tx{position:absolute;z-index:2;left:0;right:0;top:0;padding:13% 8% 0;text-align:center;color:#fbf3e2}
+.zh-vfoto-q{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:clamp(17px,4.9vw,21px);line-height:1.32;margin:0 auto;max-width:330px;text-shadow:0 1px 8px rgba(0,0,0,.55)}
+.zh-vfoto-ref{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px 0 0;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:#f1dfae;padding-left:.3em;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.zh-vfoto-ref .l{flex:0 0 30px;height:1px;background:#e6cf8f;opacity:.8}
 .loc-card .loc-photo{max-height:240px}
 .glint{position:absolute;pointer-events:none;opacity:0;background:radial-gradient(circle,#fffaf0 0 14%,transparent 18%),linear-gradient(0deg,transparent 46%,rgba(243,223,168,.95) 50%,transparent 54%),linear-gradient(90deg,transparent 46%,rgba(243,223,168,.95) 50%,transparent 54%);filter:drop-shadow(0 0 3px rgba(212,175,55,.75));animation:glint 2.4s ease-in-out forwards}
 @keyframes glint{0%{opacity:0;transform:scale(.2) rotate(0)}45%{opacity:.85;transform:scale(1) rotate(45deg)}100%{opacity:0;transform:scale(.3) rotate(90deg)}}
