@@ -877,20 +877,6 @@ body{background:var(--bg);color:var(--text);font-family:'Cormorant Garamond',ser
     <div class="ink-bg " aria-hidden="true"><i style="background-image:url(ink/ink-corner.webp)"></i></div>
     <span class="eyebrow" data-en="Dress Code">Código de Vestimenta</span>
     <h2 class="zh-script zh-script-lg">Vestimenta Formal</h2>
-    <p class="zh-lead" data-en="To join us on this very special occasion, we lovingly and respectfully invite you to dress with the elegance and formality that will make our celebration even more special.">Para acompañarnos en esta ocasión tan especial, les invitamos con mucho cariño y respeto a vestir con la elegancia y formalidad que harán aún más especial nuestra celebración.</p>
-    <div class="zh-dc">
-      <div class="zh-dc-col">
-        <img src="caballero-zh.png" alt="Caballero con traje negro clásico">
-        <span class="zh-dc-ttl" data-en="Gentlemen">Caballeros</span>
-        <p data-en="Classic, elegant tailored suit, worn with a formal shirt, tie and dress shoes.">Traje de vestir de corte clásico y elegante, acompañado de camisa formal, corbata y calzado de vestir.</p>
-      </div>
-      <div class="zh-dc-col">
-        <img src="dama-zh.png" alt="Dama con vestido largo de gala">
-        <span class="zh-dc-ttl" data-en="Ladies">Damas</span>
-        <p data-en="Long evening gown, elegant in style and appropriate for our celebration.">Vestido largo de gala, de estilo elegante y apropiado para nuestra celebración.</p>
-      </div>
-    </div>
-    <div class="zh-hr" aria-hidden="true"><span class="l"></span><span class="d"></span><span class="l"></span></div>
     <h3 class="zh-dc-res">Tonos sugeridos</h3>
     <div class="zh-sw">
       <div><span style="background:#000e09"></span><em>Negro</em></div>
@@ -1127,7 +1113,7 @@ body{background:var(--bg);color:var(--text);font-family:'Cormorant Garamond',ser
 </div>
 
 <!-- AUDIO: Supabase, preload=none para no consumir egress en Vercel -->
-<audio id="bgAudio" loop preload="none"><source src="https://bsjoelxktbvlavfoozhk.supabase.co/storage/v1/object/public/fotos-clientes/audio/boda-beatriz-y-mario/cancion.mp3" type="audio/mpeg"></audio>
+<audio id="bgAudio" loop preload="none"><source src="https://bsjoelxktbvlavfoozhk.supabase.co/storage/v1/object/public/fotos-clientes/audio/boda-beatriz-y-mario/cancion-instrumental.mp3" type="audio/mpeg"></audio>
 <button class="vinyl-btn" id="musicFab" type="button" aria-label="Reproducir música de la invitación">
   <div class="vinyl-tonearm"><div class="vinyl-tonearm-pivot"></div><div class="vinyl-tonearm-line"></div><div class="vinyl-tonearm-head"></div></div>
   <div class="vinyl-spin"><div class="vinyl-disc"><div class="vinyl-sheen"></div><div class="vinyl-label-text">M&amp;B<small>2027</small></div><div class="vinyl-hole"></div></div></div>
@@ -2015,7 +2001,7 @@ function applyLang(lang){
    - Si el archivo de la cancion falla (404, host caido, HTML en vez de mp3) se usa una de respaldo. */
 (function(){
   if(window.__elyAudio2) return; window.__elyAudio2=1;
-  var FALLBACK='https://bsjoelxktbvlavfoozhk.supabase.co/storage/v1/object/public/fotos-clientes/audio/boda-beatriz-y-mario/cancion.mp3';
+  var FALLBACK='https://bsjoelxktbvlavfoozhk.supabase.co/storage/v1/object/public/fotos-clientes/audio/boda-beatriz-y-mario/cancion-instrumental.mp3';
   var forced=false, gestured=false;
   function A(){ return document.querySelector('audio'); }
   function toFallback(a){

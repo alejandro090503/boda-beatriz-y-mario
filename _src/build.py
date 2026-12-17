@@ -159,6 +159,8 @@ rep('  <!-- CÓDIGO DE VESTIMENTA -->', '''  <!-- RUT 1:16 -->
 
 # ---------- vestimenta ----------
 rep('<h2 class="zh-script zh-script-lg" data-en="Formal Attire">Etiqueta Formal</h2>', '<h2 class="zh-script zh-script-lg">Vestimenta Formal</h2>')
+# la clienta pidió quitar el texto "Para acompañarnos…" y los dibujos de caballero/dama (16-dic)
+rx(r'\n    <p class="zh-lead" data-en="To join us on this very special occasion.*?</p>\n    <div class="zh-dc">.*?\n    </div>\n    <div class="zh-hr" aria-hidden="true"><span class="l"></span><span class="d"></span><span class="l"></span></div>\n    <h3 class="zh-dc-res"', '\n    <h3 class="zh-dc-res"')
 sw = lambda c, n, b='': f'      <div><span style="background:{c}{b}"></span><em>{n}</em></div>'
 m = re.search(r'<h3 class="zh-dc-res".*?</section>', s, re.S)
 s = s[:m.start()] + '\n'.join([
@@ -228,7 +230,7 @@ rep('<p class="zh-full-foot" data-en="April 3, 2027 · Houston &amp; Montgomery,
 rep("function sub(){return '<i>Zuleyma &amp; Horlando</i>';}", "function sub(){return '';}")
 
 # ---------- música ----------
-IRIS = 'https://bsjoelxktbvlavfoozhk.supabase.co/storage/v1/object/public/fotos-clientes/audio/boda-beatriz-y-mario/cancion.mp3'
+IRIS = 'https://bsjoelxktbvlavfoozhk.supabase.co/storage/v1/object/public/fotos-clientes/audio/boda-beatriz-y-mario/cancion-instrumental.mp3'
 rep('<source src="cancion-love-i-prayed.mp3" type="audio/mpeg">', f'<source src="{IRIS}" type="audio/mpeg">')
 rep("var FALLBACK='https://boda-zuleyma-y-horlando.vercel.app/cancion-love-i-prayed.mp3';", f"var FALLBACK='{IRIS}';")
 
