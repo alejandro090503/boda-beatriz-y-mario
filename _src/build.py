@@ -266,5 +266,17 @@ css = '''
 @media (prefers-reduced-motion:reduce){.glint{display:none}}
 </style>'''
 i = s.rfind('</style>', 0, s.find('</head>')); s = s[:i] + css + s[i + 8:]
+
+# ── Panel ETERNA (X pases), 16-dic: el RSVP de Zuleyma venía del panel Celestial ──
+s = re.sub(r"var PANEL_API\s*=\s*'https://panel-invitados-qr\.vercel\.app/api/confirmar';[^\n]*",
+           "var PANEL_API = 'https://panel-invitados.vercel.app/api/confirmar'; // panel Eterna (X pases)", s)
+s = s.replace('/* ── RSVP · panel Celestial ─', '/* ── RSVP · panel Eterna ─')
+s = re.sub(r'→ panel-invitados-qr\.vercel\.app/subir/[a-z-]+ \(panel Celestial\)', '→ panel-invitados.vercel.app/subir/boda-beatriz-y-mario (panel Eterna)', s)
+# Mensaje para los novios y QR de acceso son del panel Celestial: el Eterna no los guarda
+s, n1 = re.subn(r'\s*<div class="cel-msg" id="celMsgWrap">.*?</div>', '', s, count=1, flags=re.S)
+s = s.replace('<div class="mqr" id="mqrSec" style="display:none">', '<div class="mqr" style="display:none">')
+# La fecha límite viva la manda el panel Celestial; en Eterna queda fija en el texto
+s, n2 = re.subn(r'<script>window\.ELY_LIMITE=.*?</script>\s*<script>\s*/\* ELYSIUM FECHA L.MITE v1.*?</script>', '', s, count=1, flags=re.S)
+assert n1 == 1 and n2 == 1 and 'panel-invitados-qr' not in s, (n1, n2)
 open(B + 'index.html', 'w', encoding='utf-8').write(s)
 print('OK')
