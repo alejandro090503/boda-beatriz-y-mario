@@ -230,7 +230,7 @@ rep('<p class="zh-full-foot" data-en="April 3, 2027 · Houston &amp; Montgomery,
 rep("function sub(){return '<i>Zuleyma &amp; Horlando</i>';}", "function sub(){return '';}")
 
 # ---------- música ----------
-IRIS = 'https://bsjoelxktbvlavfoozhk.supabase.co/storage/v1/object/public/fotos-clientes/audio/boda-beatriz-y-mario/cancion-instrumental.mp3'
+IRIS = 'https://bsjoelxktbvlavfoozhk.supabase.co/storage/v1/object/public/fotos-clientes/audio/boda-beatriz-y-mario/the-blessing.mp3'
 rep('<source src="cancion-love-i-prayed.mp3" type="audio/mpeg">', f'<source src="{IRIS}" type="audio/mpeg">')
 rep("var FALLBACK='https://boda-zuleyma-y-horlando.vercel.app/cancion-love-i-prayed.mp3';", f"var FALLBACK='{IRIS}';")
 
